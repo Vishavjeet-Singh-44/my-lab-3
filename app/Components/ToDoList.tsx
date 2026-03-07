@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollView, Pressable, View, Text, StyleSheet } from "react-native";
+import { Pressable, View, Text, StyleSheet } from "react-native";
 
 interface ToDoListProps {
   tasks: string[];
@@ -7,7 +7,7 @@ interface ToDoListProps {
 
 function ToDoList({ tasks }: ToDoListProps) {
   return (
-    <ScrollView>
+    <View>
       {/* 3. Map through the tasks array to render them dynamically */}
       {tasks.map((task, index) => (
         <Pressable key={index}>
@@ -16,7 +16,7 @@ function ToDoList({ tasks }: ToDoListProps) {
           </View>
         </Pressable>
       ))}
-    </ScrollView>
+    </View>
   );
 }
 

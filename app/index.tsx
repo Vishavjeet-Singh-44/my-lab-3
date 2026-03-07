@@ -1,14 +1,20 @@
-import React from 'react';
-import { SafeAreaView, ScrollView, StyleSheet } from 'react-native'; // Add ScrollView
+import React, { useState } from 'react'; // Added useState here
+import { SafeAreaView, ScrollView, StyleSheet } from 'react-native';
 import ToDoList from './Components/ToDoList';
 import ToDoForm from './Components/ToDoForm';
 
 export default function Index() {
-  const tasks = ['Do laundry', 'Go to gym', 'Walk dog'];
+  // Part A: Use the useState hook to define a state variable
+  const [tasks] = useState<string[]>([
+    'Do laundry', 
+    'Go to gym', 
+    'Walk dog'
+  ]);
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
+        {/* Part B: Pass tasks using props */}
         <ToDoList tasks={tasks} />
         <ToDoForm />
       </ScrollView>
